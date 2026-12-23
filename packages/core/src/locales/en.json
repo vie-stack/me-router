@@ -1,0 +1,94 @@
+{
+  "app": {
+    "name": "Me Router"
+  },
+  "language": {
+    "en": "English",
+    "vi": "Tiếng Việt"
+  },
+  "map": {
+    "whereTo": "Where to?",
+    "myLocation": "My location",
+    "locating": "Finding your location…",
+    "noLocation": "Location is off",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
+  },
+  "menu": {
+    "title": "Where to?",
+    "search": "Search",
+    "saved": "Saved",
+    "recent": "Recent",
+    "empty": "No places yet",
+    "fromPhone": "Sent from your phone",
+    "settings": "Settings",
+    "language": "Language",
+    "profile": "Travel by",
+    "back": "Back"
+  },
+  "profile": {
+    "car": "Car",
+    "bike": "Bike",
+    "foot": "Walk"
+  },
+  "search": {
+    "placeholder": "Type a place",
+    "searching": "Searching…",
+    "none": "Nothing found",
+    "failed": "Search failed"
+  },
+  "place": {
+    "go": "Go",
+    "save": "Save",
+    "unsave": "Unsave",
+    "away": "{{distance}} away"
+  },
+  "guide": {
+    "routing": "Finding a route…",
+    "rerouting": "New route…",
+    "arrived": "You have arrived",
+    "stop": "Stop",
+    "then": "Then",
+    "eta": "Arrive {{clock}}",
+    "waiting": "Waiting for your location…"
+  },
+  "errors": {
+    "network": "No connection",
+    "noRoute": "No route found",
+    "server": "Route service failed",
+    "retry": "Try again"
+  },
+  "units": {
+    "m": "{{value}} m",
+    "km": "{{value}} km",
+    "min": "{{minutes}} min",
+    "hm": "{{hours}} h {{minutes}} min"
+  },
+  "maneuver": {
+    "depart": "Head out",
+    "departOnto": "Head out on {{road}}",
+    "arrive": "You have arrived",
+    "straight": "Go straight",
+    "straightOnto": "Continue on {{road}}",
+    "slight-left": "Bear left",
+    "slight-leftOnto": "Bear left onto {{road}}",
+    "left": "Turn left",
+    "leftOnto": "Turn left onto {{road}}",
+    "sharp-left": "Turn sharp left",
+    "sharp-leftOnto": "Turn sharp left onto {{road}}",
+    "slight-right": "Bear right",
+    "slight-rightOnto": "Bear right onto {{road}}",
+    "right": "Turn right",
+    "rightOnto": "Turn right onto {{road}}",
+    "sharp-right": "Turn sharp right",
+    "sharp-rightOnto": "Turn sharp right onto {{road}}",
+    "uturn": "Make a U-turn",
+    "uturnOnto": "Make a U-turn onto {{road}}",
+    "roundabout": "At the roundabout, take exit {{exit}}",
+    "roundaboutOnto": "At the roundabout, take exit {{exit}} onto {{road}}",
+    "merge": "Merge",
+    "mergeOnto": "Merge onto {{road}}",
+    "ramp": "Take the ramp",
+    "rampOnto": "Take the ramp onto {{road}}"
+  }
+}

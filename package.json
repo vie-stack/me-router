@@ -1,0 +1,22 @@
+{
+  "name": "me-router",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.10.0",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "pnpm --filter @me-router/wearos dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "oxlint": "1.97.0",
+    "rolldown": "^1.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.12"
+  }
+}

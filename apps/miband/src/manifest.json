@@ -1,0 +1,28 @@
+{
+  "package": "dev.viestack.merouter",
+  "name": "Me Router",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minPlatformVersion": 1000,
+  "minAPILevel": 1,
+  "icon": "/common/icon.png",
+  "deviceTypeList": ["watch"],
+  "features": [
+    { "name": "system.router" },
+    { "name": "system.fetch" },
+    { "name": "system.geolocation" },
+    { "name": "system.vibrator" },
+    { "name": "system.storage" },
+    { "name": "system.interconnect" },
+    { "name": "system.configuration" }
+  ],
+  "config": { "logLevel": "warn", "designWidth": 212 },
+  "display": { "backgroundColor": "#0b0f14" },
+  "router": {
+    "entry": "pages/index",
+    "pages": {
+      "pages/index": { "component": "index" },
+      "pages/places": { "component": "index" }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # oxlint: fails on errors (correctness), not on warnings (suspicious).
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      # the core's package, the Wear OS app's web build and the band's built module
+      - run: pnpm build
+      # the band's icon is the icon script's output: made again, nothing changes
+      - run: pnpm --filter @me-router/miband icon && git diff --exit-code -- apps/miband/src/common/icon.png

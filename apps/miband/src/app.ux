@@ -1,0 +1,11 @@
+<script>
+// Me Router on the band: the location and the phone link start with the app; every page shares
+// the one app made in common/me-router.js (built from lib/ by rolldown).
+import { start } from './common/me-router.js'
+
+export default {
+  onCreate() {
+    start()
+  }
+}
+</script>

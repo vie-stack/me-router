@@ -1,0 +1,94 @@
+{
+  "app": {
+    "name": "Me Router"
+  },
+  "language": {
+    "en": "English",
+    "vi": "Tiếng Việt"
+  },
+  "map": {
+    "whereTo": "Đi đâu?",
+    "myLocation": "Vị trí của tôi",
+    "locating": "Đang tìm vị trí…",
+    "noLocation": "Chưa bật định vị",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ"
+  },
+  "menu": {
+    "title": "Đi đâu?",
+    "search": "Tìm kiếm",
+    "saved": "Đã lưu",
+    "recent": "Gần đây",
+    "empty": "Chưa có địa điểm",
+    "fromPhone": "Gửi từ điện thoại",
+    "settings": "Cài đặt",
+    "language": "Ngôn ngữ",
+    "profile": "Phương tiện",
+    "back": "Quay lại"
+  },
+  "profile": {
+    "car": "Ô tô",
+    "bike": "Xe đạp",
+    "foot": "Đi bộ"
+  },
+  "search": {
+    "placeholder": "Nhập địa điểm",
+    "searching": "Đang tìm…",
+    "none": "Không tìm thấy",
+    "failed": "Tìm kiếm bị lỗi"
+  },
+  "place": {
+    "go": "Đi",
+    "save": "Lưu",
+    "unsave": "Bỏ lưu",
+    "away": "Cách {{distance}}"
+  },
+  "guide": {
+    "routing": "Đang tìm đường…",
+    "rerouting": "Đang tìm đường mới…",
+    "arrived": "Bạn đã đến nơi",
+    "stop": "Dừng",
+    "then": "Sau đó",
+    "eta": "Đến lúc {{clock}}",
+    "waiting": "Đang chờ vị trí của bạn…"
+  },
+  "errors": {
+    "network": "Không có kết nối",
+    "noRoute": "Không tìm thấy đường đi",
+    "server": "Máy chủ tìm đường bị lỗi",
+    "retry": "Thử lại"
+  },
+  "units": {
+    "m": "{{value}} m",
+    "km": "{{value}} km",
+    "min": "{{minutes}} phút",
+    "hm": "{{hours}} giờ {{minutes}} phút"
+  },
+  "maneuver": {
+    "depart": "Xuất phát",
+    "departOnto": "Xuất phát trên {{road}}",
+    "arrive": "Bạn đã đến nơi",
+    "straight": "Đi thẳng",
+    "straightOnto": "Đi tiếp trên {{road}}",
+    "slight-left": "Chếch sang trái",
+    "slight-leftOnto": "Chếch trái vào {{road}}",
+    "left": "Rẽ trái",
+    "leftOnto": "Rẽ trái vào {{road}}",
+    "sharp-left": "Rẽ gắt sang trái",
+    "sharp-leftOnto": "Rẽ gắt trái vào {{road}}",
+    "slight-right": "Chếch sang phải",
+    "slight-rightOnto": "Chếch phải vào {{road}}",
+    "right": "Rẽ phải",
+    "rightOnto": "Rẽ phải vào {{road}}",
+    "sharp-right": "Rẽ gắt sang phải",
+    "sharp-rightOnto": "Rẽ gắt phải vào {{road}}",
+    "uturn": "Quay đầu",
+    "uturnOnto": "Quay đầu vào {{road}}",
+    "roundabout": "Tại vòng xuyến, đi lối ra thứ {{exit}}",
+    "roundaboutOnto": "Tại vòng xuyến, đi lối ra thứ {{exit}} vào {{road}}",
+    "merge": "Nhập làn",
+    "mergeOnto": "Nhập làn vào {{road}}",
+    "ramp": "Đi vào nhánh rẽ",
+    "rampOnto": "Đi vào nhánh rẽ tới {{road}}"
+  }
+}

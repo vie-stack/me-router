@@ -1,0 +1,8 @@
+node_modules
+dist
+*.log
+.DS_Store
+.env.local
+# apps/miband: the TypeScript built for the band, and the toolkit's output
+apps/miband/src/common/me-router.js
+apps/miband/build
