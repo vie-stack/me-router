@@ -92,7 +92,8 @@ ihdr[9] = 6; // RGBA
 const png = Buffer.concat([
   Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
   chunk('IHDR', ihdr),
-  chunk('IDAT', deflateSync(Buffer.concat(rows), { level: 9 })),
+  // level 0: stored blocks, the same bytes with every zlib (CI checks the file is the script's)
+  chunk('IDAT', deflateSync(Buffer.concat(rows), { level: 0 })),
   chunk('IEND', Buffer.alloc(0)),
 ]);
 writeFileSync(new URL('../src/common/icon.png', import.meta.url), png);
