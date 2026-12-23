@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/node_modules/**",
+    "vendor/**",
+    // apps/miband: built from TypeScript, and the toolkit's output
+    "apps/miband/src/common/me-router.js",
+    "apps/miband/build/**",
+    // apps/wearos: Capacitor's copy of the web build
+    "apps/wearos/android/**"
+  ],
+  "rules": {
+    // Solid refs: `let node!: Node` is assigned by `ref={node}`, which the linter cannot see.
+    "no-unassigned-vars": "off",
+    // Closures keep their helpers beside the code that uses them.
+    "unicorn/consistent-function-scoping": "off",
+    // toSorted() is ES2023, missing on the band's JS engine; sort() runs on fresh arrays.
+    "unicorn/no-array-sort": "off",
+    // Inner names that repeat an outer one are the house style in closures.
+    "no-shadow": "off"
+  }
+}

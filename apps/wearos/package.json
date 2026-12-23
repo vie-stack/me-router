@@ -1,0 +1,30 @@
+{
+  "name": "@me-router/wearos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Me Router on Wear OS: the map around you, a destination from search, saved places or the phone, and turn-by-turn directions, drawn with @js-stack/renderer and Solid 2 in a Capacitor app.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "vite --port 5210",
+    "build": "vite build",
+    "preview": "vite preview --port 5210",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:android": "vite build && cap sync android && cd android && ./gradlew assembleDebug",
+    "release:android": "vite build && cap sync android && cd android && ./gradlew assembleRelease",
+    "open:android": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@me-router/core": "workspace:*",
+    "@solidjs/universal": "^2.0.5",
+    "i18next": "^26.7.2",
+    "solid-js": "^2.0.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@solidjs/compiler": "^2.0.4",
+    "vite": "^8.3.4"
+  }
+}

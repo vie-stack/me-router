@@ -1,0 +1,5 @@
+packages:
+  # The shared logic, framework-free.
+  - packages/*
+  # One app per watch platform.
+  - apps/*

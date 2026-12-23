@@ -1,0 +1,215 @@
+<template>
+  <!-- The map around you, and the next turn while guiding. Its values come from band.mapPage (lib/band.ts). -->
+  <div class="page">
+    <image for="{{ view.tiles }}" tid="key" class="tile" src="{{ $item.url }}" style="{{ $item.style }}"></image>
+    <canvas id="map" class="map"></canvas>
+
+    <div class="panel" if="{{ view.guiding }}">
+      <div class="turn">
+        <canvas id="arrow" class="arrow"></canvas>
+        <text class="distance">{{ view.distance }}</text>
+      </div>
+      <text class="instruction">{{ view.instruction }}</text>
+    </div>
+
+    <div class="panel" if="{{ view.arrived }}">
+      <canvas id="arrow" class="arrow"></canvas>
+      <text class="instruction">{{ view.status }}</text>
+      <text class="detail">{{ view.destination }}</text>
+    </div>
+
+    <text class="status" if="{{ view.status && !view.arrived }}">{{ view.status }}</text>
+
+    <div class="zoom">
+      <text class="round" onclick="zoomIn">{{ view.labels.zoomIn }}</text>
+      <text class="round" onclick="zoomOut">{{ view.labels.zoomOut }}</text>
+    </div>
+
+    <div class="bottom">
+      <text class="remaining" if="{{ view.guiding }}">{{ view.remaining }}</text>
+      <text class="button danger" if="{{ view.guiding }}" onclick="stop">{{ view.labels.stop }}</text>
+      <text class="button primary" if="{{ view.error }}" onclick="retry">{{ view.labels.retry }}</text>
+      <text class="button primary" if="{{ view.arrived }}" onclick="stop">{{ view.labels.ok }}</text>
+      <text class="button primary" if="{{ view.phase === 'idle' }}" onclick="openPlaces">{{ view.labels.places }}</text>
+      <text class="button" if="{{ view.phase !== 'idle' && !view.guiding && !view.arrived }}" onclick="stop">{{ view.labels.stop }}</text>
+      <text class="attribution">{{ view.attribution }}</text>
+    </div>
+  </div>
+</template>
+
+<script>
+import router from '@system.router'
+import band from '../../common/me-router.js'
+
+// The band's screen in design pixels (manifest designWidth): Smart Band 10's 212 by 520.
+const W = 212
+const H = 520
+const ARROW = 64
+
+export default {
+  private: {
+    view: band.mapPage(W, H)
+  },
+  onShow() {
+    const page = this
+    this.off = band.onChange(function () {
+      page.refresh()
+    })
+    this.refresh()
+  },
+  onHide() {
+    if (this.off) this.off()
+    this.off = null
+  },
+  refresh() {
+    this.view = band.mapPage(W, H)
+    const map = this.$element('map')
+    if (map) band.drawMap(map.getContext('2d'), W, H)
+    const arrow = this.$element('arrow')
+    if (arrow) band.drawArrow(arrow.getContext('2d'), ARROW)
+  },
+  zoomIn() {
+    band.zoomBy(1)
+  },
+  zoomOut() {
+    band.zoomBy(-1)
+  },
+  stop() {
+    band.stop()
+  },
+  retry() {
+    band.retry()
+  },
+  openPlaces() {
+    router.push({ uri: '/pages/places' })
+  }
+}
+</script>
+
+<style>
+.page {
+  width: 212px;
+  height: 520px;
+  background-color: #d9d4cb;
+}
+.tile {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+}
+.map {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 212px;
+  height: 520px;
+}
+.panel {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 212px;
+  padding: 36px 12px 12px 12px;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(11, 15, 20, 0.9);
+}
+.turn {
+  flex-direction: row;
+  align-items: center;
+}
+.arrow {
+  width: 64px;
+  height: 64px;
+}
+.distance {
+  margin-left: 8px;
+  font-size: 34px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.instruction {
+  margin-top: 6px;
+  width: 188px;
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+  lines: 3;
+  text-overflow: ellipsis;
+}
+.detail {
+  width: 188px;
+  font-size: 16px;
+  color: #a3b3c6;
+  text-align: center;
+}
+.status {
+  position: absolute;
+  left: 16px;
+  top: 40px;
+  width: 180px;
+  padding: 8px;
+  border-radius: 16px;
+  font-size: 16px;
+  color: #ffffff;
+  text-align: center;
+  background-color: rgba(11, 15, 20, 0.9);
+}
+.zoom {
+  position: absolute;
+  right: 8px;
+  top: 220px;
+  flex-direction: column;
+}
+.round {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  border-radius: 20px;
+  font-size: 24px;
+  color: #ffffff;
+  text-align: center;
+  background-color: #1b2430;
+}
+.bottom {
+  position: absolute;
+  left: 0px;
+  bottom: 0px;
+  width: 212px;
+  padding: 8px 12px 20px 12px;
+  flex-direction: column;
+  align-items: center;
+}
+.remaining {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 15px;
+  color: #ffffff;
+  background-color: rgba(11, 15, 20, 0.9);
+}
+.button {
+  margin-top: 8px;
+  width: 160px;
+  height: 52px;
+  border-radius: 26px;
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+  background-color: #1b2430;
+}
+.primary {
+  color: #04121c;
+  background-color: #4fc3f7;
+}
+.danger {
+  background-color: #ef5350;
+}
+.attribution {
+  margin-top: 8px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  color: #1b2430;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+</style>

@@ -1,0 +1,19 @@
+{
+  "name": "@me-router/miband",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Me Router on the Xiaomi Smart Band (Xiaomi Vela JS quick app): the route around you, a destination from saved places or the phone, and turn-by-turn directions with the core's guidance.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build": "rolldown -c rolldown.config.js",
+    "rpk": "rolldown -c rolldown.config.js && npx -y -p aiot-toolkit@2.0.5 aiot build",
+    "rpk:release": "rolldown -c rolldown.config.js && npx -y -p aiot-toolkit@2.0.5 aiot release",
+    "icon": "node scripts/icon.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@me-router/core": "workspace:*",
+    "i18next": "^26.7.2"
+  }
+}

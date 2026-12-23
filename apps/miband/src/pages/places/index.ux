@@ -1,0 +1,130 @@
+<template>
+  <!-- Where to: the place the phone sent, the saved and recent places (a tap goes, the star saves),
+       and the settings. Its rows come from band.placesPage (lib/band.ts). -->
+  <div class="page">
+    <list class="list">
+      <list-item type="title" class="title-row">
+        <text class="title">{{ page.title }}</text>
+      </list-item>
+      <list-item for="{{ page.rows }}" tid="key" type="{{ $item.heading ? 'heading' : 'row' }}" class="{{ $item.heading ? 'heading-row' : 'row' }}">
+        <text if="{{ $item.heading }}" class="heading">{{ $item.label }}</text>
+        <div if="{{ !$item.heading }}" class="item" onclick="tap($item.action)">
+          <div class="texts">
+            <text class="label">{{ $item.label }}</text>
+            <text class="detail">{{ $item.detail }}</text>
+          </div>
+          <text if="{{ $item.star }}" class="star" onclick="save($item.action)">{{ $item.star }}</text>
+        </div>
+      </list-item>
+      <list-item type="back" class="row">
+        <text class="back" onclick="back">{{ page.back }}</text>
+      </list-item>
+    </list>
+  </div>
+</template>
+
+<script>
+import router from '@system.router'
+import band from '../../common/me-router.js'
+
+export default {
+  private: {
+    page: band.placesPage()
+  },
+  onShow() {
+    const self = this
+    this.off = band.onChange(function () {
+      self.page = band.placesPage()
+    })
+    this.page = band.placesPage()
+  },
+  onHide() {
+    if (this.off) this.off()
+    this.off = null
+  },
+  tap(action) {
+    if (band.tap(action) === 'map') router.back()
+  },
+  save(action, evt) {
+    if (evt && evt.stopPropagation) evt.stopPropagation()
+    band.tap(action.replace('go:', 'save:'))
+  },
+  back() {
+    router.back()
+  }
+}
+</script>
+
+<style>
+.page {
+  width: 212px;
+  height: 520px;
+  background-color: #0b0f14;
+}
+.list {
+  width: 212px;
+  height: 520px;
+  padding: 36px 12px 36px 12px;
+}
+.title-row {
+  height: 44px;
+  justify-content: center;
+}
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.heading-row {
+  height: 32px;
+}
+.heading {
+  padding-left: 6px;
+  font-size: 15px;
+  color: #a3b3c6;
+}
+.row {
+  height: 72px;
+}
+.item {
+  width: 188px;
+  height: 64px;
+  padding: 0px 8px 0px 16px;
+  border-radius: 32px;
+  flex-direction: row;
+  align-items: center;
+  background-color: #1b2430;
+}
+.texts {
+  flex: 1;
+  flex-direction: column;
+}
+.label {
+  font-size: 18px;
+  color: #ffffff;
+  lines: 1;
+  text-overflow: ellipsis;
+}
+.detail {
+  font-size: 14px;
+  color: #a3b3c6;
+  lines: 1;
+  text-overflow: ellipsis;
+}
+.star {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  color: #ffd54f;
+  text-align: center;
+}
+.back {
+  width: 188px;
+  height: 56px;
+  border-radius: 28px;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+  background-color: #1b2430;
+}
+</style>

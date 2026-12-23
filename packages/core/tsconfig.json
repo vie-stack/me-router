@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  // No DOM here: the core runs on the band too.
+  "compilerOptions": { "lib": ["ES2022"], "types": [] },
+  "include": ["src"]
+}

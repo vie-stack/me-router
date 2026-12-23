@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    // no DOM on the band
+    "lib": ["ES2022"],
+    "types": [],
+    "paths": { "@me-router/core": ["../../packages/core/src/index.ts"] }
+  },
+  "include": ["lib"]
+}

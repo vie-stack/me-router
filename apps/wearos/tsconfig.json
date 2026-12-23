@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "jsx": "preserve",
+    "jsxImportSource": "@js-stack/renderer/solid",
+    "types": ["vite/client"],
+    "paths": {
+      // not on npm: run from source in the vendor/stack submodule
+      "@js-stack/renderer": ["../../vendor/stack/packages/renderer/src/index.ts"],
+      "@js-stack/renderer/solid/jsx-runtime": ["../../vendor/stack/packages/renderer/src/solid/jsx-runtime.ts"],
+      "@js-stack/renderer/*": ["../../vendor/stack/packages/renderer/src/*"],
+      "@vie-stack/focus": ["../../vendor/stack/packages/focus/src/index.ts"],
+      "@vie-stack/focus/*": ["../../vendor/stack/packages/focus/src/*"],
+      "@me-router/core": ["../../packages/core/src/index.ts"],
+      // the vendor sources read this app's solid-js (vite.config.ts dedupes it the same way)
+      "solid-js": ["./node_modules/solid-js"],
+      "@solidjs/universal": ["./node_modules/@solidjs/universal"]
+    }
+  },
+  "include": ["src", "vite.config.ts", "capacitor.config.ts"]
+}
